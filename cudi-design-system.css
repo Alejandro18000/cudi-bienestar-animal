@@ -1,0 +1,934 @@
+/* ============================================================================
+   CUDI DESIGN SYSTEM 2026 — APPLE HIG + LIQUID GLASS + DESIGN ENGINEERING
+   Arquitectura inspirada en Apple.com, Apple HIG (Liquid Glass), Linear y Stripe
+   Desarrollo 100% realizado por Sergio Alejandro Ospina Rocha
+   ============================================================================ */
+
+:root {
+    /* 1. Lienzos y Superficies (Ritmo Apple Light Pearl + Flagship Obsidian Dark) */
+    --cudi-canvas-light: #fbfbfd;
+    --cudi-surface-light: #f5f5f7;
+    --cudi-surface-elevated: #ffffff;
+    --cudi-canvas-dark: #000000;
+    --cudi-surface-dark: #111114;
+    --cudi-surface-dark-elevated: #1c1c1f;
+
+    /* 2. Tintas y Contraste (WCAG AA / AAA) */
+    --cudi-ink-primary: #1d1d1f;
+    --cudi-ink-secondary: #6e6e73;
+    --cudi-ink-tertiary: #86868b;
+    --cudi-ink-on-dark: #f5f5f7;
+    --cudi-ink-on-dark-muted: #a1a1a6;
+
+    /* 3. Acentos Funcionales CUDI */
+    --cudi-accent: #0071e3;
+    --cudi-accent-hover: #0077ed;
+    --cudi-accent-soft: rgba(0, 113, 227, 0.10);
+    --cudi-bio-cyan: #0ea5e9;
+    --cudi-bio-emerald: #10b981;
+
+    /* 4. Bordes Hairline & Material Liquid Glass (4 Capas Ópticas) */
+    --cudi-hairline: rgba(0, 0, 0, 0.08);
+    --cudi-hairline-strong: rgba(0, 0, 0, 0.14);
+    --cudi-hairline-dark: rgba(255, 255, 255, 0.12);
+    --cudi-glass-bg: rgba(255, 255, 255, 0.72);
+    --cudi-glass-bg-strong: rgba(255, 255, 255, 0.86);
+    --cudi-glass-bg-dark: rgba(22, 22, 26, 0.74);
+    --cudi-glass-blur: blur(24px) saturate(180%);
+    --cudi-glass-specular: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.18) 38%,
+        rgba(255, 255, 255, 0.04) 70%,
+        rgba(0, 0, 0, 0.05) 100%
+    );
+
+    /* 5. Geometría Concéntrica (R_outer = R_inner + padding) */
+    --cudi-radius-xs: 10px;
+    --cudi-radius-sm: 14px;
+    --cudi-radius-md: 20px;
+    --cudi-radius-lg: 28px;
+    --cudi-radius-xl: 36px;
+    --cudi-radius-pill: 980px;
+
+    /* 6. Elevación Multicapa */
+    --cudi-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+    --cudi-shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
+    --cudi-shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.14), 0 8px 24px -8px rgba(0, 0, 0, 0.06);
+    --cudi-shadow-glass: 0 12px 36px -8px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+    /* 7. Tipografía Espacial y Curvas Físicas Apple / Linear */
+    --cudi-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+    --cudi-font-display: "Outfit", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    --cudi-ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+    --cudi-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --cudi-nav-height: 56px;
+
+    /* Mapeo de tokens heredados para coherencia universal */
+    --clr-primary: var(--cudi-accent);
+    --clr-primary-light: var(--cudi-bio-cyan);
+    --clr-text: var(--cudi-ink-primary);
+    --clr-text-muted: var(--cudi-ink-secondary);
+    --clr-bg: var(--cudi-canvas-light);
+    --clr-border: var(--cudi-hairline);
+    --font-body: var(--cudi-font-sans);
+    --font-heading: var(--cudi-font-display);
+}
+
+/* ============================================================================
+   TIPOGRAFÍA ESPACIAL, ANTIALIASING Y TABULAR NUMERALS
+   ============================================================================ */
+html {
+    background-color: var(--cudi-canvas-light);
+    color: var(--cudi-ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    background-color: var(--cudi-canvas-light) !important;
+    color: var(--cudi-ink-primary) !important;
+    font-family: var(--cudi-font-sans) !important;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--cudi-font-display);
+    letter-spacing: -0.025em;
+    color: var(--cudi-ink-primary);
+}
+
+/* Números tabulares para precios, telemetría biométrica, ratings y contadores */
+.cart-badge,
+#global-cart-badge,
+.apple-price-main,
+.cudi-tabular-num,
+[class*="price"],
+[class*="bpm"],
+[id*="total-price"] {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Feedback táctil nativo en controles interactivos (Escuela Rauno / Emil) */
+button,
+a.btn-primary,
+a.btn-secondary,
+.cudi-cta-btn-apple-glow,
+.cudi-cta-btn-apple-glass,
+.cudi-spotlight-trigger {
+    transition: transform 0.2s var(--cudi-ease-apple), background-color 0.22s ease, box-shadow 0.25s var(--cudi-ease-apple), border-color 0.22s ease;
+}
+
+button:active,
+a.btn-primary:active,
+a.btn-secondary:active,
+.cudi-cta-btn-apple-glow:active,
+.cudi-cta-btn-apple-glass:active {
+    transform: scale(0.97) !important;
+}
+
+/* ============================================================================
+   MATERIAL LIQUID GLASS DE 4 CAPAS (APPLE HIG 2026)
+   ============================================================================ */
+.cudi-liquid-glass,
+.apple-glass-card {
+    position: relative;
+    background: var(--cudi-glass-bg) !important;
+    backdrop-filter: var(--cudi-glass-blur);
+    -webkit-backdrop-filter: var(--cudi-glass-blur);
+    border: 1px solid var(--cudi-hairline) !important;
+    box-shadow: var(--cudi-shadow-glass) !important;
+    transition: transform 0.35s var(--cudi-ease-apple), box-shadow 0.35s var(--cudi-ease-apple), border-color 0.25s ease;
+}
+
+.cudi-liquid-glass::before,
+.apple-glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--cudi-glass-specular);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.store-card.apple-glass-card:hover,
+.partner-card.apple-glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--cudi-shadow-lg) !important;
+    border-color: rgba(0, 113, 227, 0.22) !important;
+}
+
+/* ============================================================================
+   NAVEGACIÓN APPLE MINIMALISTA DE UNA SOLA LÍNEA (56px) + SPOTLIGHT TRIGGER
+   Retira .top-bar-refined (teléfono/email) para limpieza visual Apple.com
+   ============================================================================ */
+.top-bar-refined {
+    display: none !important;
+}
+
+.navbar-island {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1050 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: rgba(251, 251, 253, 0.78) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border-bottom: 1px solid var(--cudi-hairline) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+.navbar-island .nav-capsule {
+    max-width: 1280px !important;
+    width: 100% !important;
+    height: var(--cudi-nav-height) !important;
+    min-height: var(--cudi-nav-height) !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+}
+
+.navbar-island .logo img {
+    height: 36px !important;
+    width: auto !important;
+    border-radius: 9px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s var(--cudi-ease-apple);
+}
+
+.navbar-island .logo:hover img {
+    transform: scale(1.04);
+}
+
+/* Buscador en Navbar convertido en disparador Spotlight refinado */
+.navbar-island .nav-search-island {
+    background: rgba(118, 118, 128, 0.09) !important;
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    border-radius: var(--cudi-radius-pill) !important;
+    height: 34px !important;
+    padding: 0 12px !important;
+    max-width: 240px !important;
+    min-width: 180px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, max-width 0.3s var(--cudi-ease-apple) !important;
+}
+
+.navbar-island .nav-search-island:hover,
+.navbar-island .nav-search-island:focus-within {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-color: rgba(0, 113, 227, 0.35) !important;
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12) !important;
+}
+
+.navbar-island .nav-search-island input {
+    background: transparent !important;
+    border: none !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    color: var(--cudi-ink-primary) !important;
+    width: 100% !important;
+    outline: none !important;
+    cursor: pointer !important;
+}
+
+.navbar-island .nav-search-island::after {
+    content: '⌘K';
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--cudi-ink-tertiary);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    padding: 1px 6px;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+}
+
+.navbar-island .nav-links-island {
+    display: flex !important;
+    align-items: center !important;
+    gap: 22px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.navbar-island .nav-links-island a {
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+    color: rgba(29, 29, 31, 0.84) !important;
+    letter-spacing: -0.01em !important;
+    text-decoration: none !important;
+    padding: 6px 2px !important;
+    transition: color 0.2s ease !important;
+    white-space: nowrap !important;
+}
+
+.navbar-island .nav-links-island a:hover {
+    color: var(--cudi-accent) !important;
+}
+
+.navbar-island .cart-trigger-island {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    border-radius: 50% !important;
+    background: rgba(118, 118, 128, 0.08) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    transition: background-color 0.2s ease, transform 0.2s var(--cudi-ease-apple) !important;
+}
+
+.navbar-island .cart-trigger-island:hover {
+    background: rgba(0, 113, 227, 0.10) !important;
+    transform: scale(1.05);
+}
+
+.navbar-island .cart-badge,
+#global-cart-badge {
+    background: var(--cudi-accent) !important;
+    font-size: 0.62rem !important;
+    width: 17px !important;
+    height: 17px !important;
+    top: -4px !important;
+    right: -4px !important;
+}
+
+@media (max-width: 1080px) {
+    .navbar-island .nav-links-island {
+        display: none !important;
+    }
+    .navbar-island .nav-search-island {
+        max-width: 180px !important;
+        min-width: 120px !important;
+    }
+    .navbar-island .nav-search-island::after {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar-island .nav-capsule {
+        padding: 0 14px !important;
+        gap: 10px !important;
+    }
+    .navbar-island .nav-search-island {
+        width: 36px !important;
+        min-width: 36px !important;
+        max-width: 36px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+        border-radius: 50% !important;
+    }
+    .navbar-island .nav-search-island input {
+        display: none !important;
+    }
+}
+
+/* ============================================================================
+   BUSCADOR SPOTLIGHT MODAL (⌘K) — APPLE / LINEAR COMMAND PALETTE
+   ============================================================================ */
+.cudi-spotlight-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100050;
+    background: rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: min(12vh, 96px) 16px 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s var(--cudi-ease-apple);
+}
+
+.cudi-spotlight-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cudi-spotlight-dialog {
+    width: 100%;
+    max-width: 640px;
+    max-height: min(76vh, 620px);
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(36px) saturate(210%);
+    -webkit-backdrop-filter: blur(36px) saturate(210%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(-12px) scale(0.98);
+    transition: transform 0.26s var(--cudi-ease-apple);
+}
+
+.cudi-spotlight-backdrop.open .cudi-spotlight-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.cudi-spotlight-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--cudi-hairline);
+}
+
+.cudi-spotlight-header i {
+    color: var(--cudi-accent);
+    font-size: 1.05rem;
+}
+
+.cudi-spotlight-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: var(--cudi-font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--cudi-ink-primary);
+    outline: none;
+}
+
+.cudi-spotlight-input::placeholder {
+    color: var(--cudi-ink-tertiary);
+}
+
+.cudi-spotlight-esc {
+    background: rgba(118, 118, 128, 0.12);
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--cudi-ink-secondary);
+    cursor: pointer;
+}
+
+.cudi-spotlight-filters {
+    display: flex;
+    gap: 6px;
+    padding: 10px 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--cudi-hairline);
+    scrollbar-width: none;
+}
+
+.cudi-spotlight-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.cudi-spotlight-pill {
+    padding: 5px 12px;
+    border-radius: var(--cudi-radius-pill);
+    border: 1px solid var(--cudi-hairline);
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--cudi-ink-secondary);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cudi-spotlight-pill.active {
+    background: var(--cudi-ink-primary);
+    color: #ffffff;
+    border-color: var(--cudi-ink-primary);
+}
+
+.cudi-spotlight-results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cudi-spotlight-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--cudi-ink-primary);
+    transition: background-color 0.15s ease;
+}
+
+.cudi-spotlight-item:hover,
+.cudi-spotlight-item.selected {
+    background: rgba(0, 113, 227, 0.08);
+}
+
+.cudi-spotlight-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--cudi-hairline);
+    flex-shrink: 0;
+    background: var(--cudi-surface-light);
+}
+
+.cudi-spotlight-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.cudi-spotlight-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--cudi-ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cudi-spotlight-sub {
+    font-size: 0.75rem;
+    color: var(--cudi-ink-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cudi-spotlight-price {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--cudi-accent);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.cudi-spotlight-footer {
+    padding: 10px 20px;
+    background: rgba(245, 245, 247, 0.75);
+    border-top: 1px solid var(--cudi-hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--cudi-ink-tertiary);
+}
+
+/* ============================================================================
+   APPLE BENTO GRID ASIMÉTRICO + EFECTO SPOTLIGHT RADIAL EN BORDES
+   ============================================================================ */
+.cudi-bento-section {
+    padding: 96px 0;
+    background: var(--cudi-canvas-light);
+}
+
+.cudi-bento-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 56px;
+    padding: 0 20px;
+}
+
+.cudi-kicker-minimal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cudi-accent);
+    margin-bottom: 12px;
+}
+
+.cudi-bento-header h2 {
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--cudi-ink-primary);
+    margin: 0 0 16px;
+}
+
+.cudi-bento-header p {
+    font-size: clamp(1rem, 1.5vw, 1.18rem);
+    color: var(--cudi-ink-secondary);
+    line-height: 1.55;
+    margin: 0;
+}
+
+.cudi-bento-grid {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+}
+
+.cudi-bento-card {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    position: relative;
+    border-radius: var(--cudi-radius-lg);
+    padding: 32px;
+    background: var(--cudi-surface-elevated);
+    border: 1px solid var(--cudi-hairline);
+    box-shadow: var(--cudi-shadow-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.35s var(--cudi-ease-apple), box-shadow 0.35s var(--cudi-ease-apple), border-color 0.25s ease;
+}
+
+.cudi-bento-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        420px circle at var(--mouse-x) var(--mouse-y),
+        rgba(0, 113, 227, 0.10),
+        transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.cudi-bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--cudi-shadow-md);
+    border-color: rgba(0, 113, 227, 0.22);
+}
+
+.cudi-bento-card:hover::after {
+    opacity: 1;
+}
+
+.cudi-bento-card.dark {
+    background: linear-gradient(155deg, #0b0b0e 0%, #16181f 100%);
+    color: var(--cudi-ink-on-dark);
+    border-color: var(--cudi-hairline-dark);
+}
+
+.cudi-bento-card.dark::after {
+    background: radial-gradient(
+        460px circle at var(--mouse-x) var(--mouse-y),
+        rgba(56, 189, 248, 0.16),
+        transparent 60%
+    );
+}
+
+.cudi-bento-card.dark h3 {
+    color: #ffffff;
+}
+
+.cudi-bento-card.dark p {
+    color: var(--cudi-ink-on-dark-muted);
+}
+
+.cudi-bento-span-7 { grid-column: span 7; }
+.cudi-bento-span-5 { grid-column: span 5; }
+.cudi-bento-span-4 { grid-column: span 4; }
+.cudi-bento-span-8 { grid-column: span 8; }
+
+.cudi-bento-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cudi-accent);
+    margin-bottom: 12px;
+}
+
+.cudi-bento-card.dark .cudi-bento-tag {
+    color: #38bdf8;
+}
+
+.cudi-bento-card h3 {
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 10px;
+}
+
+.cudi-bento-card p {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--cudi-ink-secondary);
+    margin: 0 0 20px;
+}
+
+.cudi-bento-metric {
+    font-family: var(--cudi-font-display);
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.cudi-bento-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--cudi-accent);
+    text-decoration: none;
+    margin-top: auto;
+}
+
+.cudi-bento-card.dark .cudi-bento-link {
+    color: #38bdf8;
+}
+
+.cudi-bento-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+    .cudi-bento-span-7,
+    .cudi-bento-span-5,
+    .cudi-bento-span-4,
+    .cudi-bento-span-8 {
+        grid-column: span 12;
+    }
+    .cudi-bento-section {
+        padding: 64px 0;
+    }
+    .cudi-bento-grid {
+        padding: 0 14px;
+        gap: 14px;
+    }
+    .cudi-bento-card {
+        padding: 24px 20px;
+        border-radius: 22px;
+    }
+}
+
+/* ============================================================================
+   PRENSA / AUTORIDAD EDITORIAL MONOCROMÁTICA (ESTILO APPLE / STRIPE)
+   ============================================================================ */
+.press-section {
+    background: var(--cudi-canvas-light) !important;
+    border-top: 1px solid var(--cudi-hairline) !important;
+    border-bottom: 1px solid var(--cudi-hairline) !important;
+    padding: 28px 0 !important;
+}
+
+.press-section p {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.12em !important;
+    color: var(--cudi-ink-tertiary) !important;
+    margin-bottom: 14px !important;
+}
+
+.press-section h2 {
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem) !important;
+    color: var(--cudi-ink-secondary) !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 !important;
+    opacity: 0.78;
+    transition: opacity 0.2s ease;
+}
+
+.press-section h2:hover {
+    opacity: 1;
+}
+
+/* ============================================================================
+   STICKY BUY BAR PARA LAS 90 PÁGINAS DE PRODUCTO (APPLE STORE PDP)
+   ============================================================================ */
+.cudi-sticky-buy-bar {
+    position: fixed;
+    top: var(--cudi-nav-height);
+    left: 0;
+    right: 0;
+    z-index: 1040;
+    background: rgba(251, 251, 253, 0.86);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid var(--cudi-hairline);
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.32s var(--cudi-ease-apple), opacity 0.25s ease;
+}
+
+.cudi-sticky-buy-bar.visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cudi-sticky-buy-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cudi-sticky-buy-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.cudi-sticky-buy-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--cudi-hairline);
+    flex-shrink: 0;
+}
+
+.cudi-sticky-buy-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--cudi-ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cudi-sticky-buy-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.cudi-sticky-buy-price {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--cudi-ink-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.cudi-sticky-buy-btn {
+    background: var(--cudi-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--cudi-radius-pill);
+    padding: 8px 18px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cudi-sticky-buy-btn:hover {
+    background: var(--cudi-accent-hover);
+}
+
+@media (max-width: 640px) {
+    .cudi-sticky-buy-inner {
+        padding: 8px 14px;
+    }
+    .cudi-sticky-buy-thumb {
+        display: none;
+    }
+    .cudi-sticky-buy-title {
+        font-size: 0.78rem;
+        max-width: 145px;
+    }
+    .cudi-sticky-buy-price {
+        font-size: 0.86rem;
+    }
+    .cudi-sticky-buy-btn {
+        padding: 7px 13px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ============================================================================
+   REVELADO SUAVE POR SCROLL (GPU COMPOSITED) & LECTURA EDITORIAL
+   ============================================================================ */
+.cudi-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--cudi-ease-apple), transform 0.6s var(--cudi-ease-apple);
+}
+
+.cudi-reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Confort de lectura editorial en artículos clínicos y legales */
+main[style*="280px 1fr"] > article p,
+.study-content-card p {
+    max-width: 68ch;
+    line-height: 1.72;
+    color: var(--cudi-ink-secondary);
+}
+
+/* ============================================================================
+   ACCESIBILIDAD OBLIGATORIA APPLE HIG (REDUCED MOTION & REDUCED TRANSPARENCY)
+   ============================================================================ */
+@media (prefers-reduced-transparency: reduce) {
+    .cudi-liquid-glass,
+    .apple-glass-card,
+    .navbar-island,
+    .cudi-spotlight-dialog,
+    .cudi-sticky-buy-bar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #ffffff !important;
+        border-color: rgba(0, 0, 0, 0.16) !important;
+    }
+    .cudi-bento-card.dark {
+        background: #0d0d10 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .cudi-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

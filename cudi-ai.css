@@ -239,3 +239,32 @@
     color: #0284c7;
     transform: translateX(2px);
 }
+
+/* ==========================================================================
+   CUDI DESIGN SYSTEM 2026 ALIGNMENT (APPLE HIG LIQUID GLASS TOKENS)
+   ========================================================================== */
+:root {
+    --ai-primary: var(--cudi-accent, #0071e3);
+    --ai-primary-dark: var(--cudi-accent-hover, #0077ed);
+    --ai-text-main: var(--cudi-ink-primary, #1d1d1f);
+    --ai-text-secondary: var(--cudi-ink-secondary, #6e6e73);
+    --ai-font: var(--cudi-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif);
+    --ai-heading: var(--cudi-font-display, "Outfit", -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.cudi-ai-panel {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(36px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 32px 72px -16px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(0, 0, 0, 0.06) !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .cudi-ai-panel,
+    .cudi-ai-trigger {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #ffffff !important;
+    }
+}
