@@ -1512,3 +1512,296 @@ body:not(.app-demo-body) .modal-overlay {
         break-inside: avoid;
     }
 }
+
+/* ============================================================================
+   CUDI v13.0 — PORTADAS "CALM LUXURY", REGLA 60-30-10, CUDI AI LIGHT/DARK +
+   BOTTOM SHEET NATIVO & EXPERIENCIA MÓVIL DE ÉLITE (HIG / BAYMARD / NN/g)
+   ============================================================================ */
+
+/* 1. Portada Principal Calm Luxury — Máximo Aire sobre la Fotografía */
+.cudi-apple-stage-hero {
+    min-height: min(74vh, 640px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+}
+
+.cudi-hero-scrim-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(8, 13, 24, 0.10) 0%,
+        rgba(8, 13, 24, 0.16) 42%,
+        rgba(8, 13, 24, 0.78) 100%
+    ) !important;
+}
+
+.cudi-hero-viewport-content {
+    padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 48px) clamp(36px, 5vw, 52px) !important;
+    max-width: 780px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+.cudi-hero-subdeck {
+    max-width: 560px !important;
+    margin: 14px auto 26px !important;
+    font-size: clamp(0.98rem, 1.45vw, 1.12rem) !important;
+    line-height: 1.55 !important;
+    color: rgba(244, 247, 251, 0.90) !important;
+}
+
+/* Jerarquía 1 + 1 de CTAs (sin brillo neón) */
+.cudi-cta-btn-apple-glow {
+    background: #ffffff !important;
+    color: #0d1726 !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 10px 28px -8px rgba(8, 13, 24, 0.45) !important;
+    min-height: 48px !important;
+    padding: 0 26px !important;
+    border-radius: var(--cudi-radius-pill) !important;
+    font-weight: 700 !important;
+    transition: transform var(--cudi-dur-micro) var(--cudi-ease-apple), box-shadow var(--cudi-dur-micro) var(--cudi-ease-micro) !important;
+}
+
+.cudi-cta-btn-apple-glow:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 14px 34px -8px rgba(8, 13, 24, 0.55) !important;
+}
+
+.cudi-cta-btn-apple-glass {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #f4f7fb !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    min-height: 48px !important;
+    padding: 0 24px !important;
+    border-radius: var(--cudi-radius-pill) !important;
+    font-weight: 600 !important;
+}
+
+/* 2. Portadas de Categorías, Productos y Estudios — Armonía 60-30-10 */
+body:not(.app-demo-body) .category-hero,
+body:not(.app-demo-body) .marketplace-hero,
+body:not(.app-demo-body) .study-hero,
+body:not(.app-demo-body) .apple-pdp-hero {
+    background: transparent !important;
+    border-bottom: 1px solid var(--cudi-hairline) !important;
+    box-shadow: none !important;
+}
+
+body:not(.app-demo-body) .btn-primary,
+body:not(.app-demo-body) .apple-buy-btn {
+    background: var(--cudi-ink-solid) !important;
+    color: var(--cudi-ink-on-solid) !important;
+    border: 1px solid transparent !important;
+    box-shadow: 0 6px 18px -6px rgba(13, 27, 46, 0.28) !important;
+    transition: transform var(--cudi-dur-micro) var(--cudi-ease-apple), background-color var(--cudi-dur-micro) var(--cudi-ease-micro) !important;
+}
+
+body:not(.app-demo-body) .btn-primary:hover,
+body:not(.app-demo-body) .apple-buy-btn:hover {
+    background: var(--cudi-accent) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+}
+
+/* 3. CUDI AI Chatbot — Unificación OKLCH + Modo Oscuro Total */
+:root {
+    --ai-primary: var(--cudi-accent) !important;
+    --ai-primary-dark: var(--cudi-accent-hover) !important;
+    --ai-accent: var(--cudi-success) !important;
+    --ai-text-main: var(--cudi-ink-primary) !important;
+    --ai-text-secondary: var(--cudi-ink-secondary) !important;
+    --ai-text-muted: var(--cudi-ink-muted) !important;
+    --ai-font: var(--cudi-font-sans) !important;
+    --ai-heading: var(--cudi-font-sans) !important;
+}
+
+.cudi-ai-panel {
+    background: var(--cudi-glass-bg-strong) !important;
+    backdrop-filter: var(--cudi-glass-blur) !important;
+    -webkit-backdrop-filter: var(--cudi-glass-blur) !important;
+    border: 1px solid var(--cudi-hairline-strong) !important;
+    box-shadow: var(--cudi-glass-shadow) !important;
+    font-family: var(--cudi-font-sans) !important;
+}
+
+.ai-header,
+.cudi-ai-header {
+    background: var(--cudi-glass-bg-strong) !important;
+    border-bottom: 1px solid var(--cudi-hairline) !important;
+    color: var(--cudi-ink-primary) !important;
+    box-shadow: none !important;
+}
+
+.ai-header-title,
+.ai-pet-tag {
+    color: var(--cudi-ink-primary) !important;
+    font-family: var(--cudi-font-sans) !important;
+}
+
+.ai-header-avatar-slot {
+    border-color: var(--cudi-accent) !important;
+}
+
+.ai-status-tag,
+.ai-source-badge {
+    background: var(--cudi-accent-soft) !important;
+    color: var(--cudi-accent) !important;
+    border: 1px solid var(--cudi-hairline) !important;
+    font-family: var(--cudi-font-mono) !important;
+    box-shadow: none !important;
+}
+
+.ai-model-status-bar,
+.ai-suggestions-wrapper,
+.ai-footer {
+    background: var(--cudi-glass-bg) !important;
+    border-color: var(--cudi-hairline) !important;
+    color: var(--cudi-ink-secondary) !important;
+}
+
+.ai-msg.ia {
+    background: var(--cudi-surface-solid) !important;
+    color: var(--cudi-ink-primary) !important;
+    border: 1px solid var(--cudi-hairline) !important;
+    box-shadow: 0 4px 14px -6px rgba(13, 27, 46, 0.08) !important;
+}
+
+.ai-msg.ia strong,
+.ai-info-card strong {
+    color: var(--cudi-ink-primary) !important;
+}
+
+.ai-msg.user {
+    background: var(--cudi-ink-solid) !important;
+    color: var(--cudi-ink-on-solid) !important;
+    border: 1px solid transparent !important;
+    box-shadow: 0 6px 16px -6px rgba(13, 27, 46, 0.25) !important;
+}
+
+.ai-info-card {
+    background: var(--cudi-glass-bg) !important;
+    border: 1px solid var(--cudi-hairline) !important;
+    color: var(--cudi-ink-secondary) !important;
+}
+
+.ai-btn-action.primary,
+.ai-send-btn,
+.ai-model-load-btn {
+    background: var(--cudi-accent) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.ai-btn-action.secondary,
+.ai-chip,
+.ai-tool-btn,
+.ai-close-btn {
+    background: var(--cudi-glass-bg-strong) !important;
+    color: var(--cudi-ink-primary) !important;
+    border: 1px solid var(--cudi-hairline) !important;
+}
+
+.ai-input {
+    background: var(--cudi-surface-solid) !important;
+    color: var(--cudi-ink-primary) !important;
+    border: 1px solid var(--cudi-hairline-strong) !important;
+}
+
+[data-theme="dark"] .ai-faq-drawer {
+    background: var(--cudi-surface-solid) !important;
+    color: var(--cudi-ink-primary) !important;
+    border-top: 1px solid var(--cudi-hairline-strong) !important;
+}
+
+/* 4. Experiencia Móvil de Élite (<= 720px): Safe Area, 44-48px Touch & Bottom Sheets */
+@media (max-width: 720px) {
+    body.has-cudi-thumb-bar {
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body.has-cudi-thumb-bar .cudi-mobile-thumb-bar {
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        left: calc(12px + env(safe-area-inset-left, 0px)) !important;
+        right: calc(12px + env(safe-area-inset-right, 0px)) !important;
+    }
+
+    .cudi-thumb-btn {
+        min-height: 44px !important;
+    }
+
+    /* Portada móvil despejada con CTAs ergonómicos */
+    .cudi-apple-stage-hero {
+        min-height: min(68vh, 520px) !important;
+        margin: 6px 12px 0 !important;
+        border-radius: 24px !important;
+    }
+
+    .cudi-hero-cta-dock {
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .cudi-cta-btn-apple-glow,
+    .cudi-cta-btn-apple-glass {
+        width: 100% !important;
+        min-height: 48px !important;
+        justify-content: center !important;
+    }
+
+    /* CUDI AI Chatbot como Bottom Sheet Nativo (sin colisión con teclado ni barra inferior) */
+    body:not(.app-demo-body) .cudi-ai-container,
+    body:not(.app-demo-body) .cudi-ai-root {
+        bottom: 0 !important;
+        right: 0 !important;
+        left: 0 !important;
+        pointer-events: none;
+        z-index: 100060 !important;
+    }
+
+    body:not(.app-demo-body) .cudi-ai-panel {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: min(84dvh, 640px) !important;
+        max-height: 88dvh !important;
+        border-radius: 26px 26px 0 0 !important;
+        z-index: 100065 !important;
+    }
+
+    body:not(.app-demo-body) .cudi-ai-panel .ai-footer {
+        padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body:not(.app-demo-body) .cudi-ai-panel .ai-close-btn,
+    body:not(.app-demo-body) .cudi-ai-panel .ai-send-btn {
+        min-width: 44px !important;
+        min-height: 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    /* Spotlight & Carrito como Bottom/Side Sheets con Safe Area */
+    .cudi-spotlight-backdrop {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+
+    .cudi-spotlight-dialog {
+        max-width: 100vw !important;
+        max-height: 86dvh !important;
+        border-radius: 26px 26px 0 0 !important;
+        padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    }
+
+    .side-cart {
+        padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    }
+}

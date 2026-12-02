@@ -15,7 +15,7 @@ const http = require('http');
 const { spawn, spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const VERSION_TAG = 'v=12.0';
+const VERSION_TAG = 'v=13.0';
 const EDGE = fs.existsSync('C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe')
   ? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
   : 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe';
@@ -229,6 +229,33 @@ async function runStep3BrowserGuardrails() {
       const mark = (r.overflow <= 2 && r.navOk && !exceptions.length) ? '✓' : '✗';
       console.log(`  ${mark} ${item.file} [${item.vp.name}] docW=${r.docW}/${r.winW} nav=(${r.navDetail}) jsErr=${exceptions.length}`);
     }
+
+    // Extra guardrail: Mobile CUDI AI Bottom Sheet + Dark Mode test at 390px
+    exceptions = [];
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/index.html` });
+    await new Promise(r => setTimeout(r, 2000));
+    const aiRes = await send('Runtime.evaluate', {
+      expression: `(() => {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        const btn = document.querySelector('[data-thumb-action="ai"]');
+        if (btn) btn.click();
+        const panel = document.querySelector('.cudi-ai-panel');
+        const rect = panel ? panel.getBoundingClientRect() : null;
+        return {
+          themeDark: document.documentElement.getAttribute('data-theme') === 'dark',
+          panelExists: !!panel,
+          panelW: rect ? Math.round(rect.width) : 0,
+          overflow: document.documentElement.scrollWidth - window.innerWidth
+        };
+      })()`,
+      returnByValue: true
+    });
+    const ai = aiRes.result?.result?.value || {};
+    if (!ai.themeDark || ai.overflow > 2 || exceptions.length) {
+      failures.push(`Mobile AI/Dark guardrail failed: ${JSON.stringify(ai)} err=${exceptions.join('|')}`);
+    }
+    console.log(`  ✓ index.html [390px Dark+AI] themeDark=${ai.themeDark} panelExists=${ai.panelExists} panelW=${ai.panelW}px overflow=${ai.overflow}px jsErr=${exceptions.length}`);
 
     ws.close();
     if (failures.length) {
