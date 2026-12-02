@@ -249,6 +249,8 @@
     function initStickyProductBuyBar() {
         const fileName = (window.location.pathname || '').split('/').pop() || '';
         if (!fileName.startsWith('producto-')) return;
+        // Evitar duplicación si la ficha ya incluye #apple-sticky-dock nativo
+        if (document.getElementById('apple-sticky-dock')) return;
         if (!window.CudiCatalog || typeof window.CudiCatalog.getProductByUrl !== 'function') return;
 
         const product = window.CudiCatalog.getProductByUrl(fileName);
@@ -292,21 +294,82 @@
     }
 
     /* ------------------------------------------------------------------------
-       3. SPECULAR CURSOR SPOTLIGHT EN BENTO CARDS (DESKTOP ONLY)
+       0. OPTICAL AMBIENT CANVAS + TOGGLE LIGHT/DARK GLOBAL (v10.0)
+       ------------------------------------------------------------------------ */
+    function initAmbientCanvasAndTheme() {
+        if (document.body.classList.contains('app-demo-body')) return;
+
+        // Restaurar preferencia de tema guardada
+        const savedTheme = localStorage.getItem('cudi_theme');
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        // Inyectar Layer 0: Optical Ambient Light Field (3 orbes + rejilla 64px + micro-grano)
+        if (!document.getElementById('cudi-ambient-canvas')) {
+            const canvas = document.createElement('div');
+            canvas.id = 'cudi-ambient-canvas';
+            canvas.className = 'cudi-ambient-canvas';
+            canvas.setAttribute('aria-hidden', 'true');
+            canvas.innerHTML = `
+                <div class="cudi-ambient-orb orb-1"></div>
+                <div class="cudi-ambient-orb orb-2"></div>
+                <div class="cudi-ambient-orb orb-3"></div>
+                <div class="cudi-ambient-grid"></div>
+                <div class="cudi-ambient-grain"></div>
+            `;
+            document.body.insertBefore(canvas, document.body.firstChild);
+        }
+
+        // Inyectar botón circular Sol/Luna en la cápsula de navegación
+        const navRight = document.querySelector('.nav-right-island');
+        if (navRight && !document.getElementById('cudi-theme-toggle-btn')) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'cudi-theme-toggle-btn';
+            btn.className = 'cudi-theme-toggle-btn';
+            btn.setAttribute('aria-label', 'Cambiar tema claro u oscuro');
+            const syncIcon = () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                btn.innerHTML = isDark
+                    ? '<i class="fa-solid fa-sun"></i>'
+                    : '<i class="fa-solid fa-moon"></i>';
+                btn.title = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+            };
+            syncIcon();
+            btn.addEventListener('click', () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('cudi_theme', 'light');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('cudi_theme', 'dark');
+                }
+                syncIcon();
+            });
+            const cartBtn = navRight.querySelector('.cart-trigger-island');
+            if (cartBtn) navRight.insertBefore(btn, cartBtn);
+            else navRight.appendChild(btn);
+        }
+    }
+
+    /* ------------------------------------------------------------------------
+       3. SPECULAR CURSOR SPOTLIGHT EN LIQUID GLASS & BENTO CARDS (DESKTOP)
        ------------------------------------------------------------------------ */
     function initBentoSpotlight() {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (window.matchMedia('(pointer: coarse)').matches) return;
 
-        const cards = document.querySelectorAll('.cudi-bento-card');
+        const cards = document.querySelectorAll('.cudi-bento-card, .apple-glass-card, .cudi-liquid-glass');
         cards.forEach(card => {
             let rafId = null;
             card.addEventListener('mousemove', (e) => {
                 if (rafId) return;
                 rafId = requestAnimationFrame(() => {
                     const rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
-                    card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
                     rafId = null;
                 });
             }, { passive: true });
@@ -338,6 +401,7 @@
     }
 
     function boot() {
+        initAmbientCanvasAndTheme();
         initSpotlightSearch();
         initStickyProductBuyBar();
         initBentoSpotlight();
