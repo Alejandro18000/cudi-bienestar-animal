@@ -1,78 +1,87 @@
 /* ============================================================================
-   CUDI DESIGN SYSTEM v10.0 — SWISS EDITORIAL + 3-LAYER APPLE LIQUID GLASS
-   Inspirado directamente en el sistema visual de alejandroospina.vercel.app:
-     • Lienzo Luminous Alabaster (#eef2f7) + Modo Oscuro Obsidian Sapphire (#060a14)
-     • Optical Ambient Light Field (3 orbes suaves + rejilla arquitectónica 64px + micro-grano)
-     • Cristal Líquido de 3 Capas (blur 28px saturate 210% + bisel especular 135° + glint reactivo)
-     • Tensión Tipográfica 3 Fuentes: Plus Jakarta Sans + Instrument Serif (italic) + JetBrains Mono
-     • Navbar Cápsula Flotante + Toggle Light/Dark + Banda de Métricas Suiza con Hairlines 1px
+   CUDI DESIGN SYSTEM v12.0 — OKLCH PET-TECH HARMONY + 3-LAYER LIQUID GLASS
+   Estándar Apple HIG + Stripe + Linear:
+     • CSS Cascade Layers (@layer) para precedencia predecible en 225 páginas
+     • Paleta Perceptual OKLCH (Azul Zafiro Clínico + Bio-Esmeralda + Porcelana Mineral)
+     • Matriz de Transiciones Físicas (140ms micro / 260ms expo / 480ms reveal)
+     • Trío Tipográfico Editorial: Plus Jakarta Sans + Instrument Serif + JetBrains Mono
+     • Navbar Cápsula Elástica (0 desbordamientos de 360px a 1920px)
    Desarrollo 100% realizado por Sergio Alejandro Ospina Rocha
    ============================================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+@layer tokens, base, components, utilities, overrides;
+
+@layer tokens {
 :root {
-    /* 1. Light Mode — Luminous Alabaster + Sapphire Optical Field */
-    --cudi-bg-base: #eef2f7;
-    --cudi-surface: rgba(255, 255, 255, 0.56);
+    /* 1. Light Mode — Porcelana Mineral + Azul Zafiro Clínico (OKLCH + fallback hex) */
+    --cudi-bg-base: #f2f5f9;
+    --cudi-surface: rgba(255, 255, 255, 0.62);
     --cudi-surface-solid: #ffffff;
-    --cudi-ink-primary: #0a1426;
-    --cudi-ink-secondary: #2c3b52;
-    --cudi-ink-muted: #5b6b82;
-    --cudi-hairline: rgba(10, 20, 38, 0.11);
-    --cudi-hairline-strong: rgba(10, 20, 38, 0.20);
+    --cudi-ink-primary: #0d1726;
+    --cudi-ink-secondary: #2e3f56;
+    --cudi-ink-muted: #5a6c84;
+    --cudi-hairline: rgba(13, 23, 38, 0.10);
+    --cudi-hairline-strong: rgba(13, 23, 38, 0.19);
 
     /* CTAs Sólidos Obsidian Ink */
-    --cudi-ink-solid: #0a192f;
-    --cudi-ink-solid-hover: #142c4f;
+    --cudi-ink-solid: #0d1b2e;
+    --cudi-ink-solid-hover: #172d4a;
     --cudi-ink-on-solid: #f8fafc;
 
-    /* Acentos Funcionales */
-    --cudi-accent: #0b57d0;
-    --cudi-accent-hover: #0842a0;
-    --cudi-accent-soft: rgba(11, 87, 208, 0.10);
-    --cudi-success: #10b981;
+    /* Acentos Funcionales Armonizados (Pet-Wellness Biotech) */
+    --cudi-accent: #0d6ebd;
+    --cudi-accent-hover: #0a5899;
+    --cudi-accent-soft: rgba(13, 110, 189, 0.10);
+    --cudi-success: #159971;
+    --cudi-warm: #c87d2e;
 
     /* 3-Layer Apple Liquid Glass */
-    --cudi-glass-bg: rgba(255, 255, 255, 0.44);
-    --cudi-glass-bg-hover: rgba(255, 255, 255, 0.60);
-    --cudi-glass-bg-strong: rgba(255, 255, 255, 0.68);
-    --cudi-glass-blur: blur(28px) saturate(210%);
+    --cudi-glass-bg: rgba(255, 255, 255, 0.48);
+    --cudi-glass-bg-hover: rgba(255, 255, 255, 0.66);
+    --cudi-glass-bg-strong: rgba(255, 255, 255, 0.76);
+    --cudi-glass-blur: blur(26px) saturate(195%);
     --cudi-glass-rim: linear-gradient(
         135deg,
         rgba(255, 255, 255, 0.95) 0%,
-        rgba(255, 255, 255, 0.35) 28%,
+        rgba(255, 255, 255, 0.36) 28%,
         rgba(255, 255, 255, 0.08) 55%,
-        rgba(186, 230, 253, 0.42) 82%,
+        rgba(186, 230, 253, 0.36) 82%,
         rgba(255, 255, 255, 0.78) 100%
     );
-    --cudi-glass-glint: rgba(255, 255, 255, 0.55);
+    --cudi-glass-glint: rgba(255, 255, 255, 0.52);
     --cudi-glass-shadow:
-        0 20px 50px -16px rgba(10, 25, 47, 0.14),
-        0 4px 16px -4px rgba(10, 25, 47, 0.07),
+        0 18px 44px -16px rgba(13, 27, 46, 0.12),
+        0 4px 14px -4px rgba(13, 27, 46, 0.06),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -1px 0 rgba(10, 25, 47, 0.06);
-    --cudi-smoke-bg: rgba(10, 20, 38, 0.48);
+        inset 0 -1px 0 rgba(13, 27, 46, 0.05);
+    --cudi-smoke-bg: rgba(13, 23, 38, 0.48);
 
-    /* Ambient Optical Light Field */
-    --cudi-orb-1: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(56, 189, 248, 0.14) 45%, transparent 72%);
-    --cudi-orb-2: radial-gradient(circle, rgba(14, 165, 233, 0.26) 0%, rgba(99, 102, 241, 0.12) 48%, transparent 72%);
-    --cudi-orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, rgba(251, 191, 36, 0.06) 45%, transparent 72%);
-    --cudi-grid-line: rgba(10, 25, 47, 0.032);
+    /* Ambient Optical Light Field (Calibrado -25% para no competir con fotografía) */
+    --cudi-orb-1: radial-gradient(circle, rgba(13, 110, 189, 0.20) 0%, rgba(56, 189, 248, 0.10) 45%, transparent 72%);
+    --cudi-orb-2: radial-gradient(circle, rgba(21, 153, 113, 0.17) 0%, rgba(56, 189, 248, 0.09) 48%, transparent 72%);
+    --cudi-orb-3: radial-gradient(circle, rgba(200, 125, 46, 0.12) 0%, rgba(251, 191, 36, 0.05) 45%, transparent 72%);
+    --cudi-grid-line: rgba(13, 27, 46, 0.028);
 
     /* Tipografía 3 Fuentes */
     --cudi-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
     --cudi-font-serif: 'Instrument Serif', Georgia, serif;
     --cudi-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* Radios Concéntricos y Física */
+    /* Radios Concéntricos y Matriz de Transiciones Físicas */
     --cudi-radius-xl: 28px;
     --cudi-radius-lg: 22px;
     --cudi-radius-md: 14px;
     --cudi-radius-pill: 999px;
-    --cudi-ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+    --cudi-dur-micro: 140ms;
+    --cudi-dur-comp: 260ms;
+    --cudi-dur-reveal: 480ms;
+    --cudi-ease-micro: cubic-bezier(0.4, 0, 0.2, 1);
+    --cudi-ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+    --cudi-ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* Mapeo de tokens heredados del ecosistema CUDI */
+    /* Mapeo de tokens heredados del ecosistema CUDI (225 páginas) */
     --clr-primary: var(--cudi-accent);
     --clr-primary-light: #38bdf8;
     --clr-text: var(--cudi-ink-primary);
@@ -83,11 +92,24 @@
     --font-heading: var(--cudi-font-sans);
 }
 
-/* Dark Mode — Obsidian + Luminous Sapphire Glass */
+@supports (color: oklch(0.5 0.1 240)) {
+    :root {
+        --cudi-bg-base: oklch(0.968 0.006 245);
+        --cudi-ink-primary: oklch(0.20 0.022 252);
+        --cudi-ink-secondary: oklch(0.36 0.026 250);
+        --cudi-ink-muted: oklch(0.52 0.024 248);
+        --cudi-accent: oklch(0.52 0.145 242);
+        --cudi-accent-hover: oklch(0.45 0.145 242);
+        --cudi-success: oklch(0.58 0.125 162);
+        --cudi-warm: oklch(0.64 0.13 68);
+    }
+}
+
+/* Dark Mode — Obsidiana Profunda + Zafiro Luminoso */
 [data-theme="dark"] {
-    --cudi-bg-base: #060a14;
-    --cudi-surface: rgba(17, 26, 46, 0.56);
-    --cudi-surface-solid: #0d1424;
+    --cudi-bg-base: #080d18;
+    --cudi-surface: rgba(17, 26, 46, 0.60);
+    --cudi-surface-solid: #0f1729;
     --cudi-ink-primary: #f4f7fb;
     --cudi-ink-secondary: #cbd5e1;
     --cudi-ink-muted: #8a9bb3;
@@ -96,36 +118,49 @@
 
     --cudi-ink-solid: #f4f7fb;
     --cudi-ink-solid-hover: #ffffff;
-    --cudi-ink-on-solid: #060a14;
+    --cudi-ink-on-solid: #080d18;
 
-    --cudi-accent: #60a5fa;
-    --cudi-accent-hover: #93c5fd;
-    --cudi-accent-soft: rgba(96, 165, 250, 0.16);
+    --cudi-accent: #5cb8ff;
+    --cudi-accent-hover: #8fd0ff;
+    --cudi-accent-soft: rgba(92, 184, 255, 0.16);
     --cudi-success: #34d399;
+    --cudi-warm: #f5b867;
 
-    --cudi-glass-bg: rgba(17, 26, 46, 0.46);
-    --cudi-glass-bg-hover: rgba(24, 37, 64, 0.60);
-    --cudi-glass-bg-strong: rgba(15, 23, 42, 0.72);
+    --cudi-glass-bg: rgba(17, 26, 46, 0.50);
+    --cudi-glass-bg-hover: rgba(24, 37, 64, 0.64);
+    --cudi-glass-bg-strong: rgba(15, 23, 42, 0.78);
     --cudi-glass-rim: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.26) 0%,
         rgba(147, 197, 253, 0.14) 35%,
         rgba(255, 255, 255, 0.04) 60%,
-        rgba(96, 165, 250, 0.24) 86%,
+        rgba(92, 184, 255, 0.22) 86%,
         rgba(255, 255, 255, 0.18) 100%
     );
     --cudi-glass-glint: rgba(147, 197, 253, 0.18);
     --cudi-glass-shadow:
         0 24px 60px -16px rgba(0, 0, 0, 0.65),
         0 6px 20px -4px rgba(0, 0, 0, 0.40),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20),
         inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-    --cudi-smoke-bg: rgba(2, 6, 23, 0.72);
+    --cudi-smoke-bg: rgba(2, 6, 23, 0.74);
 
-    --cudi-orb-1: radial-gradient(circle, rgba(37, 99, 235, 0.30) 0%, rgba(56, 189, 248, 0.10) 48%, transparent 72%);
-    --cudi-orb-2: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, rgba(99, 102, 241, 0.12) 48%, transparent 72%);
-    --cudi-orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.10) 0%, transparent 65%);
-    --cudi-grid-line: rgba(255, 255, 255, 0.035);
+    --cudi-orb-1: radial-gradient(circle, rgba(13, 110, 189, 0.24) 0%, rgba(14, 165, 233, 0.10) 45%, transparent 72%);
+    --cudi-orb-2: radial-gradient(circle, rgba(21, 153, 113, 0.18) 0%, rgba(56, 189, 248, 0.10) 48%, transparent 72%);
+    --cudi-orb-3: radial-gradient(circle, rgba(245, 184, 103, 0.09) 0%, transparent 65%);
+    --cudi-grid-line: rgba(255, 255, 255, 0.032);
+}
+
+@supports (color: oklch(0.5 0.1 240)) {
+    [data-theme="dark"] {
+        --cudi-bg-base: oklch(0.145 0.016 255);
+        --cudi-ink-primary: oklch(0.97 0.006 245);
+        --cudi-accent: oklch(0.75 0.13 238);
+        --cudi-accent-hover: oklch(0.83 0.11 238);
+        --cudi-success: oklch(0.76 0.14 162);
+        --cudi-warm: oklch(0.80 0.12 72);
+    }
+}
 }
 
 /* ============================================================================
@@ -343,12 +378,13 @@ a.btn-secondary:active,
     pointer-events: auto;
     position: relative;
     isolation: isolate;
-    max-width: 1140px !important;
+    box-sizing: border-box !important;
+    max-width: min(1240px, calc(100vw - 24px)) !important;
     width: 100% !important;
     height: auto !important;
     min-height: 54px !important;
     margin: 0 auto !important;
-    padding: 8px 12px 8px 16px !important;
+    padding: 8px 14px 8px 16px !important;
     background: var(--cudi-glass-bg-strong) !important;
     backdrop-filter: var(--cudi-glass-blur) !important;
     -webkit-backdrop-filter: var(--cudi-glass-blur) !important;
@@ -358,7 +394,8 @@ a.btn-secondary:active,
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 14px !important;
+    gap: clamp(8px, 1vw, 14px) !important;
+    overflow: hidden !important;
 }
 
 .navbar-island .nav-capsule::before {
@@ -375,6 +412,13 @@ a.btn-secondary:active,
     pointer-events: none;
 }
 
+.navbar-island .logo {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
 .navbar-island .logo img {
     height: 32px !important;
     width: 32px !important;
@@ -388,22 +432,26 @@ a.btn-secondary:active,
     border: 1px solid var(--cudi-hairline) !important;
     border-radius: var(--cudi-radius-pill) !important;
     height: 34px !important;
-    padding: 0 12px !important;
-    max-width: 210px !important;
-    min-width: 150px !important;
+    padding: 0 11px !important;
+    width: clamp(130px, 14vw, 185px) !important;
+    max-width: 185px !important;
+    min-width: 118px !important;
+    flex-shrink: 1 !important;
     display: flex !important;
     align-items: center !important;
-    gap: 8px !important;
+    gap: 7px !important;
     cursor: pointer !important;
+    transition: border-color var(--cudi-dur-micro) var(--cudi-ease-micro), background-color var(--cudi-dur-micro) var(--cudi-ease-micro) !important;
 }
 
 .navbar-island .nav-search-island input {
     background: transparent !important;
     border: none !important;
-    font-size: 0.78rem !important;
+    font-size: 0.76rem !important;
     font-weight: 500 !important;
     color: var(--cudi-ink-primary) !important;
     width: 100% !important;
+    min-width: 0 !important;
     outline: none !important;
     cursor: pointer !important;
 }
@@ -425,22 +473,34 @@ a.btn-secondary:active,
     flex-shrink: 0;
 }
 
+.navbar-island .nav-right-island {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: clamp(8px, 0.9vw, 14px) !important;
+    flex-wrap: nowrap !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+}
+
 .navbar-island .nav-links-island {
     display: flex !important;
     align-items: center !important;
-    gap: 20px !important;
+    gap: clamp(10px, 1.1vw, 18px) !important;
     list-style: none !important;
     margin: 0 !important;
     padding: 0 !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
 }
 
 .navbar-island .nav-links-island a {
-    font-size: 13px !important;
+    font-size: 12.5px !important;
     font-weight: 500 !important;
     color: var(--cudi-ink-secondary) !important;
     letter-spacing: -0.01em !important;
     text-decoration: none !important;
-    transition: color 0.2s ease !important;
+    transition: color var(--cudi-dur-micro) var(--cudi-ease-micro) !important;
     white-space: nowrap !important;
 }
 
@@ -455,6 +515,7 @@ a.btn-secondary:active,
     height: 34px !important;
     min-width: 34px !important;
     min-height: 34px !important;
+    flex-shrink: 0 !important;
     border-radius: 50% !important;
     background: var(--cudi-glass-bg) !important;
     border: 1px solid var(--cudi-hairline) !important;
@@ -464,7 +525,7 @@ a.btn-secondary:active,
     justify-content: center !important;
     cursor: pointer !important;
     font-size: 0.86rem !important;
-    transition: transform 0.2s var(--cudi-ease-apple), border-color 0.2s ease, background-color 0.2s ease !important;
+    transition: transform var(--cudi-dur-micro) var(--cudi-ease-apple), border-color var(--cudi-dur-micro) var(--cudi-ease-micro), background-color var(--cudi-dur-micro) var(--cudi-ease-micro) !important;
 }
 
 .cudi-theme-toggle-btn:hover,
@@ -482,23 +543,40 @@ a.btn-secondary:active,
     font-size: 10px !important;
     width: 17px !important;
     height: 17px !important;
-    top: -4px !important;
-    right: -4px !important;
+    top: -3px !important;
+    right: -3px !important;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
+    .navbar-island .nav-search-island {
+        width: 34px !important;
+        min-width: 34px !important;
+        max-width: 34px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+    }
+    .navbar-island .nav-search-island input,
+    .navbar-island .nav-search-island::after {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1120px) {
     .navbar-island .nav-links-island { display: none !important; }
-    .navbar-island .nav-search-island::after { display: none; }
 }
 
 @media (max-width: 640px) {
     .navbar-island { top: 10px !important; padding: 0 12px !important; }
     .navbar-island .nav-capsule { padding: 7px 10px 7px 12px !important; gap: 8px !important; }
-    .navbar-island .nav-search-island {
-        width: 34px !important; min-width: 34px !important; max-width: 34px !important;
-        padding: 0 !important; justify-content: center !important;
-    }
-    .navbar-island .nav-search-island input { display: none !important; }
+}
+
+/* Optimización de rendimiento Core Web Vitals en secciones inferiores */
+body:not(.app-demo-body) main > section + section,
+body:not(.app-demo-body) .study-section-card,
+body:not(.app-demo-body) footer.cudi-apple-glass-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
 }
 
 /* ============================================================================
