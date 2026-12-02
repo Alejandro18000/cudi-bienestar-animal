@@ -1,15 +1,24 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
 Disallow: /datos/
 Disallow: /documentos-tfm/
+Disallow: /BOVEDA-PRIVADA-CUDI-TFM/
 Disallow: /*.xlsx$
-Disallow: /*.txt$
 Disallow: /*.json$
 
 User-agent: GPTBot
-Disallow: /
+Allow: /
+Allow: /llms.txt
+Disallow: /datos/
+Disallow: /documentos-tfm/
+Disallow: /BOVEDA-PRIVADA-CUDI-TFM/
 
 User-agent: CCBot
-Disallow: /
+Allow: /
+Allow: /llms.txt
+Disallow: /datos/
+Disallow: /documentos-tfm/
+Disallow: /BOVEDA-PRIVADA-CUDI-TFM/
 
 Sitemap: https://alejandro18000.github.io/cudi-bienestar-animal/sitemap.xml

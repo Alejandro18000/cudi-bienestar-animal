@@ -1,0 +1,33 @@
+# CUDI — Ecosistema Integral de Bienestar Animal (Pet-Tech, Telemetría IoT e IA Veterinaria)
+
+> Plataforma digital integral de bienestar animal desarrollada en Barcelona (TFM Máster en Administración de Negocios Digitales, Universitat de Barcelona) por Sergio Alejandro Ospina Rocha. Combina hardware biométrico (Smart Collar CUDI GPS + ECG), Gemelo Digital con IA de triaje veterinario 24/7, 90 estudios clínicos indexados y un marketplace curado de 90 productos y servicios certificados para perros y gatos.
+
+## Enlaces Principales
+- Portada Principal: https://alejandro18000.github.io/cudi-bienestar-animal/index.html
+- Simulador Demo App (Gemelo Digital & Telemetría en Vivo): https://alejandro18000.github.io/cudi-bienestar-animal/simulador-gemelo-digital-telemetria.html
+- Planes y Suscripciones CUDI: https://alejandro18000.github.io/cudi-bienestar-animal/planes-suscripcion-bienestar-animal.html
+- Simulador Financiero & Modelo de Negocio: https://alejandro18000.github.io/cudi-bienestar-animal/simulador-financiero.html
+- Red de Socios y Clínicas Veterinarias: https://alejandro18000.github.io/cudi-bienestar-animal/red-socios-clinicas-veterinarias.html
+- Comunidad CUDI: https://alejandro18000.github.io/cudi-bienestar-animal/comunidad-cudi.html
+- Portafolio del Creador (Alejandro Ospina Rocha): https://alejandroospina.vercel.app/
+
+## 6 Categorías Maestras del Marketplace (90+ Productos y Servicios)
+1. Smart Collar & Hardware IoT Biométrico (GPS L1+L5, PPG dual, ECG, IP68): https://alejandro18000.github.io/cudi-bienestar-animal/smart-collar-cudi-gps.html
+2. Seguros Veterinarios & Responsabilidad Civil (Ley 7/2023 España): https://alejandro18000.github.io/cudi-bienestar-animal/seguros-salud-mascotas-barcelona.html
+3. Telemedicina & Clínicas Veterinarias 24/7 (VetHome & Triaje IA): https://alejandro18000.github.io/cudi-bienestar-animal/telemedicina-veterinaria-24-7.html
+4. Nutrición Biológica BARF, Microbioma y Suplementación Clínica: https://alejandro18000.github.io/cudi-bienestar-animal/nutricion-personalizada-perros-gatos.html
+5. Paseadores Certificados GPS & Cuidadores Sin Jaulas: https://alejandro18000.github.io/cudi-bienestar-animal/paseadores-perros-certificados-barcelona.html
+6. Estética Terapéutica, Ozonoterapia & Spa ISFM Antiestrés: https://alejandro18000.github.io/cudi-bienestar-animal/bienestar-integral-multiespecie.html
+
+## Indicadores Clínicos y de Producto
+- 99.4% de prevención de extravío con GNSS multibanda L1+L5 en menos de 4 minutos.
+- 94.8% de precisión del Gemelo Digital IA en detección temprana de anomalías biométricas.
+- < 3 minutos de respuesta veterinaria 24/7 con historial biométrico sincronizado.
+- +2.4 años proyectados de longevidad mediante nutrición clínica y prevención proactiva.
+- 90 estudios clínicos estructurados (`estudio-*.html`) vinculados directamente a cada producto (`producto-*.html`).
+
+## Marco Legal y Contacto
+- Aviso Legal: https://alejandro18000.github.io/cudi-bienestar-animal/legal.html
+- Política de Privacidad y Datos Biométricos: https://alejandro18000.github.io/cudi-bienestar-animal/politica-privacidad-datos-mascotas.html
+- Política de Devoluciones y Garantía Smart Collar: https://alejandro18000.github.io/cudi-bienestar-animal/politica-devoluciones-smart-collar.html
+- Contacto: cudi.ai2026@gmail.com | Teléfono: 900 123 456

@@ -1180,3 +1180,257 @@ footer h4 {
     }
     .cudi-reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* ============================================================================
+   CUDI v11.0 — MATERIAL RESTRAINT, DARK MODE UNIVERSAL, ONE UI THUMB BAR,
+   SMOKE MODALS, ACCESIBILIDAD DE TECLADO & HOJA DE IMPRESIÓN EJECUTIVA
+   ============================================================================ */
+
+/* 1. Barra Superior Refinada — Integración Editorial Minimalista */
+body:not(.app-demo-body) .top-bar-refined {
+    background: var(--cudi-glass-bg-strong) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    color: var(--cudi-ink-secondary) !important;
+    border-bottom: 1px solid var(--cudi-hairline) !important;
+    font-family: var(--cudi-font-mono) !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.01em !important;
+}
+
+body:not(.app-demo-body) .top-bar-refined a,
+body:not(.app-demo-body) .top-bar-refined span,
+body:not(.app-demo-body) .top-bar-refined i {
+    color: var(--cudi-ink-secondary) !important;
+}
+
+body:not(.app-demo-body) .top-bar-refined select.lang-selector {
+    color: var(--cudi-ink-primary) !important;
+}
+
+/* 2. Cobertura Total de Modo Oscuro en los 6 Arquetipos (225 Páginas) */
+[data-theme="dark"] body:not(.app-demo-body) .filters-sidebar,
+[data-theme="dark"] body:not(.app-demo-body) .partner-card,
+[data-theme="dark"] body:not(.app-demo-body) .apple-spec-card,
+[data-theme="dark"] body:not(.app-demo-body) .apple-tab-panel,
+[data-theme="dark"] body:not(.app-demo-body) .study-section-card,
+[data-theme="dark"] body:not(.app-demo-body) .clinical-card,
+[data-theme="dark"] body:not(.app-demo-body) .legal-card,
+[data-theme="dark"] body:not(.app-demo-body) .legal-content,
+[data-theme="dark"] body:not(.app-demo-body) .article-card,
+[data-theme="dark"] body:not(.app-demo-body) .side-cart,
+[data-theme="dark"] body:not(.app-demo-body) .cart-drawer,
+[data-theme="dark"] body:not(.app-demo-body) .mobile-drawer {
+    background: var(--cudi-glass-bg-strong) !important;
+    color: var(--cudi-ink-primary) !important;
+    border-color: var(--cudi-hairline) !important;
+}
+
+[data-theme="dark"] body:not(.app-demo-body) .partner-card h3,
+[data-theme="dark"] body:not(.app-demo-body) .partner-card h4,
+[data-theme="dark"] body:not(.app-demo-body) .filters-sidebar h4,
+[data-theme="dark"] body:not(.app-demo-body) .legal-content h1,
+[data-theme="dark"] body:not(.app-demo-body) .legal-content h2,
+[data-theme="dark"] body:not(.app-demo-body) .legal-content h3,
+[data-theme="dark"] body:not(.app-demo-body) .study-hero h1,
+[data-theme="dark"] body:not(.app-demo-body) article h1,
+[data-theme="dark"] body:not(.app-demo-body) article h2,
+[data-theme="dark"] body:not(.app-demo-body) article h3 {
+    color: var(--cudi-ink-primary) !important;
+}
+
+[data-theme="dark"] body:not(.app-demo-body) .partner-card p,
+[data-theme="dark"] body:not(.app-demo-body) .filter-option,
+[data-theme="dark"] body:not(.app-demo-body) .legal-content p,
+[data-theme="dark"] body:not(.app-demo-body) .legal-content li,
+[data-theme="dark"] body:not(.app-demo-body) article p,
+[data-theme="dark"] body:not(.app-demo-body) article li {
+    color: var(--cudi-ink-secondary) !important;
+}
+
+[data-theme="dark"] body:not(.app-demo-body) table,
+[data-theme="dark"] body:not(.app-demo-body) th,
+[data-theme="dark"] body:not(.app-demo-body) td {
+    border-color: var(--cudi-hairline) !important;
+    color: var(--cudi-ink-secondary) !important;
+}
+
+[data-theme="dark"] body:not(.app-demo-body) th {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--cudi-ink-primary) !important;
+}
+
+[data-theme="dark"] body:not(.app-demo-body) #apple-sticky-dock {
+    background: var(--cudi-glass-bg-strong) !important;
+    border-top: 1px solid var(--cudi-hairline-strong) !important;
+    color: var(--cudi-ink-primary) !important;
+}
+
+[data-theme="dark"] body:not(.app-demo-body) input:not([type="checkbox"]):not([type="radio"]),
+[data-theme="dark"] body:not(.app-demo-body) select,
+[data-theme="dark"] body:not(.app-demo-body) textarea {
+    background: rgba(15, 23, 42, 0.65) !important;
+    color: var(--cudi-ink-primary) !important;
+    border-color: var(--cudi-hairline-strong) !important;
+}
+
+/* 3. Smoke Modals & Accesibilidad de Teclado (:focus-visible) */
+body:not(.app-demo-body) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--cudi-accent) !important;
+    outline-offset: 2px !important;
+}
+
+body:not(.app-demo-body) .cart-overlay,
+body:not(.app-demo-body) .modal-overlay {
+    background: var(--cudi-smoke-bg) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* 4. Cápsula Móvil Inferior Estilo One UI (<= 720px) */
+.cudi-mobile-thumb-bar {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    body.has-cudi-thumb-bar {
+        padding-bottom: 92px !important;
+    }
+
+    body.has-cudi-thumb-bar .cudi-mobile-thumb-bar {
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        z-index: 99980;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding: 7px;
+        border-radius: var(--cudi-radius-pill);
+        background: var(--cudi-glass-bg-strong);
+        backdrop-filter: var(--cudi-glass-blur);
+        -webkit-backdrop-filter: var(--cudi-glass-blur);
+        box-shadow: var(--cudi-glass-shadow);
+        border: 1px solid var(--cudi-hairline-strong);
+    }
+
+    .cudi-thumb-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: none;
+        background: transparent;
+        color: var(--cudi-ink-primary);
+        font-family: var(--cudi-font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 10px 6px;
+        border-radius: var(--cudi-radius-pill);
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cudi-thumb-btn:active {
+        transform: scale(0.96);
+    }
+
+    .cudi-thumb-btn.primary {
+        background: var(--cudi-ink-solid);
+        color: var(--cudi-ink-on-solid);
+    }
+
+    .cudi-thumb-badge {
+        position: absolute;
+        top: 3px;
+        right: 6px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: var(--cudi-accent);
+        color: #ffffff;
+        font-family: var(--cudi-font-mono);
+        font-size: 10px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    .cudi-thumb-badge:empty,
+    .cudi-thumb-badge[data-count="0"] {
+        display: none;
+    }
+
+    /* Ocultar botones flotantes dispersos heredados cuando la cápsula One UI está activa */
+    body.has-cudi-thumb-bar .cudi-ai-trigger,
+    body.has-cudi-thumb-bar #cudi-back-to-top,
+    body.has-cudi-thumb-bar .floating-demo-pill,
+    body.has-cudi-thumb-bar .demo-float-btn,
+    body.has-cudi-thumb-bar .cudi-floating-demo {
+        display: none !important;
+    }
+}
+
+/* 5. Hoja de Impresión Ejecutiva (PDF limpio para los 90 Estudios Clínicos) */
+@media print {
+    .cudi-ambient-canvas,
+    .top-bar-refined,
+    .navbar-island,
+    .cudi-mobile-thumb-bar,
+    .cudi-spotlight-backdrop,
+    .cudi-sticky-buy-bar,
+    #apple-sticky-dock,
+    .cudi-ai-trigger,
+    .cudi-ai-window,
+    #cudi-back-to-top,
+    .floating-demo-pill,
+    .mobile-drawer,
+    .side-cart,
+    .cart-overlay {
+        display: none !important;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .cudi-liquid-glass,
+    .apple-glass-card,
+    .cudi-bento-card,
+    .partner-card,
+    .cudi-footer-badge-card {
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+    }
+
+    .cudi-liquid-glass::before,
+    .cudi-liquid-glass::after,
+    .apple-glass-card::before,
+    .apple-glass-card::after {
+        display: none !important;
+    }
+
+    section,
+    article,
+    table,
+    figure {
+        break-inside: avoid;
+    }
+}

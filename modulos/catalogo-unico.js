@@ -7183,7 +7183,7 @@
     // Auto-carga limpia del motor Apple Experience (Spotlight ⌘K + Sticky Buy Bar + Motion) en las +200 páginas
     if (typeof document !== 'undefined' && !window.__cudiAppleExperienceLoaded && !document.querySelector('script[src*="cudi-apple-experience.js"]')) {
         const s = document.createElement('script');
-        s.src = 'cudi-apple-experience.js?v=10.0';
+        s.src = 'cudi-apple-experience.js?v=11.0';
         s.defer = true;
         (document.head || document.body || document.documentElement).appendChild(s);
     }

@@ -294,16 +294,66 @@
     }
 
     /* ------------------------------------------------------------------------
-       0. OPTICAL AMBIENT CANVAS + TOGGLE LIGHT/DARK GLOBAL (v10.0)
+       0. DETECCIÓN DE PÁGINA + ATRIBUCIÓN SEM/UTM EN DATALAYER (v11.0)
+       ------------------------------------------------------------------------ */
+    function isProtectedSimulatorPage() {
+        const file = ((window.location && window.location.pathname) || '').split('/').pop() || '';
+        return (
+            document.body.classList.contains('app-demo-body') ||
+            file.startsWith('simulador-') ||
+            file === 'modelo_financiero.html'
+        );
+    }
+
+    function getPageType() {
+        const file = ((window.location && window.location.pathname) || '').split('/').pop() || 'index.html';
+        if (file === '' || file === 'index.html') return 'home';
+        if (file.startsWith('producto-')) return 'product';
+        if (file.startsWith('estudio-')) return 'study';
+        if (file.startsWith('politica-') || file.startsWith('terminos-') || file === 'legal.html') return 'legal';
+        if (file.startsWith('simulador-') || file === 'modelo_financiero.html') return 'simulator';
+        if (
+            file === 'smart-collar-cudi-gps.html' ||
+            file === 'seguros-salud-mascotas-barcelona.html' ||
+            file === 'telemedicina-veterinaria-24-7.html' ||
+            file === 'nutricion-personalizada-perros-gatos.html' ||
+            file === 'paseadores-perros-certificados-barcelona.html' ||
+            file === 'bienestar-integral-multiespecie.html'
+        ) return 'category';
+        return 'editorial';
+    }
+
+    function trackCudiEvent(eventName, params) {
+        try {
+            window.dataLayer = window.dataLayer || [];
+            const urlParams = new URLSearchParams(window.location.search || '');
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            window.dataLayer.push(Object.assign({
+                event: eventName,
+                page_type: getPageType(),
+                theme: theme,
+                utm_source: urlParams.get('utm_source') || 'direct',
+                utm_medium: urlParams.get('utm_medium') || 'none',
+                utm_campaign: urlParams.get('utm_campaign') || 'cudi_v11'
+            }, params || {}));
+        } catch (_) {}
+    }
+
+    window.cudiTrackEvent = trackCudiEvent;
+
+    /* ------------------------------------------------------------------------
+       0B. OPTICAL AMBIENT CANVAS + TOGGLE LIGHT/DARK GLOBAL (v11.0)
        ------------------------------------------------------------------------ */
     function initAmbientCanvasAndTheme() {
-        if (document.body.classList.contains('app-demo-body')) return;
+        if (isProtectedSimulatorPage()) return;
 
         // Restaurar preferencia de tema guardada
-        const savedTheme = localStorage.getItem('cudi_theme');
-        if (savedTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        }
+        try {
+            const savedTheme = localStorage.getItem('cudi_theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (_) {}
 
         // Inyectar Layer 0: Optical Ambient Light Field (3 orbes + rejilla 64px + micro-grano)
         if (!document.getElementById('cudi-ambient-canvas')) {
@@ -341,17 +391,116 @@
                 const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
                 if (isDark) {
                     document.documentElement.removeAttribute('data-theme');
-                    localStorage.setItem('cudi_theme', 'light');
+                    try { localStorage.setItem('cudi_theme', 'light'); } catch (_) {}
                 } else {
                     document.documentElement.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('cudi_theme', 'dark');
+                    try { localStorage.setItem('cudi_theme', 'dark'); } catch (_) {}
                 }
                 syncIcon();
+                trackCudiEvent('cudi_theme_toggle', { next_theme: isDark ? 'light' : 'dark' });
             });
             const cartBtn = navRight.querySelector('.cart-trigger-island');
             if (cartBtn) navRight.insertBefore(btn, cartBtn);
             else navRight.appendChild(btn);
         }
+    }
+
+    /* ------------------------------------------------------------------------
+       5. CÁPSULA MÓVIL INFERIOR ESTILO ONE UI (<= 720px)
+       ------------------------------------------------------------------------ */
+    function initMobileThumbBar() {
+        if (isProtectedSimulatorPage()) return;
+        if (document.getElementById('cudi-mobile-thumb-bar')) return;
+
+        document.body.classList.add('has-cudi-thumb-bar');
+
+        const nav = document.createElement('nav');
+        nav.id = 'cudi-mobile-thumb-bar';
+        nav.className = 'cudi-mobile-thumb-bar';
+        nav.setAttribute('aria-label', 'Accesos rápidos móviles CUDI');
+        nav.innerHTML = `
+            <a class="cudi-thumb-btn primary" href="simulador-gemelo-digital-telemetria.html" data-thumb-action="demo">
+                <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                <span>Demo</span>
+            </a>
+            <button type="button" class="cudi-thumb-btn" data-thumb-action="search" aria-label="Abrir buscador Spotlight">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <span>Buscar</span>
+            </button>
+            <button type="button" class="cudi-thumb-btn" data-thumb-action="ai" aria-label="Abrir asistente CUDI IA">
+                <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                <span>IA</span>
+            </button>
+            <button type="button" class="cudi-thumb-btn" data-thumb-action="cart" aria-label="Abrir carrito">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span>Carrito</span>
+                <span class="cudi-thumb-badge" id="cudi-thumb-cart-badge" data-count="0">0</span>
+            </button>
+        `;
+        document.body.appendChild(nav);
+
+        const badge = document.getElementById('cudi-thumb-cart-badge');
+        const syncCartBadge = () => {
+            if (!badge) return;
+            try {
+                const items = JSON.parse(localStorage.getItem('cudi_cart') || '[]');
+                const count = Array.isArray(items)
+                    ? items.reduce((acc, it) => acc + (Number(it.qty || it.quantity || 1) || 1), 0)
+                    : 0;
+                badge.textContent = String(count);
+                badge.setAttribute('data-count', String(count));
+            } catch (_) {
+                badge.textContent = '0';
+                badge.setAttribute('data-count', '0');
+            }
+        };
+        syncCartBadge();
+        window.addEventListener('storage', syncCartBadge);
+        document.addEventListener('click', () => setTimeout(syncCartBadge, 120), { passive: true });
+
+        nav.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-thumb-action]');
+            if (!btn) return;
+            const action = btn.getAttribute('data-thumb-action');
+            trackCudiEvent('cudi_mobile_bar_click', { action: action });
+
+            if (action === 'search') {
+                const backdrop = document.getElementById('cudi-spotlight-backdrop');
+                if (backdrop) {
+                    backdrop.classList.add('open');
+                    const input = document.getElementById('cudi-spotlight-input');
+                    if (input) setTimeout(() => input.focus(), 60);
+                    trackCudiEvent('cudi_spotlight_open', { source: 'mobile_thumb_bar' });
+                }
+            } else if (action === 'ai') {
+                const trigger = document.querySelector('.cudi-ai-trigger');
+                if (trigger) {
+                    trigger.click();
+                } else if (window.CudiAI && typeof window.CudiAI.toggleChat === 'function') {
+                    window.CudiAI.toggleChat();
+                }
+            } else if (action === 'cart') {
+                if (typeof window.toggleCart === 'function') {
+                    window.toggleCart();
+                } else {
+                    const cartBtn = document.querySelector('.cart-trigger-island');
+                    if (cartBtn) cartBtn.click();
+                }
+            }
+        });
+    }
+
+    /* ------------------------------------------------------------------------
+       6. ACCESIBILIDAD GLOBAL ESCAPE PARA MODALES / CARRITO
+       ------------------------------------------------------------------------ */
+    function initGlobalEscapeClose() {
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const sideCart = document.querySelector('.side-cart.open, .cart-drawer.open, #side-cart.active');
+            if (sideCart && typeof window.toggleCart === 'function') {
+                window.toggleCart();
+            }
+        });
     }
 
     /* ------------------------------------------------------------------------
@@ -404,8 +553,11 @@
         initAmbientCanvasAndTheme();
         initSpotlightSearch();
         initStickyProductBuyBar();
+        initMobileThumbBar();
+        initGlobalEscapeClose();
         initBentoSpotlight();
         initScrollReveal();
+        trackCudiEvent('cudi_page_view');
     }
 
     if (document.readyState === 'loading') {
