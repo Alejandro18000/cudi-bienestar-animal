@@ -11,9 +11,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-@layer tokens, base, components, utilities, overrides;
-
-@layer tokens {
+/* Tokens sin @layer para garantizar prioridad absoluta sobre styles.css heredado */
 :root {
     /* 1. Light Mode — Porcelana Mineral + Azul Zafiro Clínico (OKLCH + fallback hex) */
     --cudi-bg-base: #f2f5f9;
@@ -160,7 +158,6 @@
         --cudi-success: oklch(0.76 0.14 162);
         --cudi-warm: oklch(0.80 0.12 72);
     }
-}
 }
 
 /* ============================================================================
@@ -1804,4 +1801,145 @@ body:not(.app-demo-body) .apple-buy-btn:hover {
     .side-cart {
         padding-bottom: env(safe-area-inset-bottom, 0px) !important;
     }
+}
+
+/* ============================================================================
+   CUDI v14.0 — SELECTORES REALES DE LAS 225 PÁGINAS (CATEGORÍAS, 105 PRODUCTOS
+   Y 90 ESTUDIOS CLÍNICOS) — ARMONÍA OKLCH LIGHT & DARK SIN FUGAS INLINE
+   ============================================================================ */
+
+/* A. Portadas de las 6 Categorías (header.container > .apple-glass-card) */
+body:not(.app-demo-body) header.container > .apple-glass-card {
+    background: var(--cudi-glass-bg-strong) !important;
+    border-radius: 28px !important;
+    box-shadow: var(--cudi-glass-shadow) !important;
+}
+
+body:not(.app-demo-body) header.container > .apple-glass-card h1 {
+    font-family: var(--cudi-font-sans) !important;
+    color: var(--cudi-ink-primary) !important;
+    letter-spacing: -0.035em !important;
+}
+
+body:not(.app-demo-body) header.container > .apple-glass-card p,
+body:not(.app-demo-body) header.container > .apple-glass-card span {
+    color: var(--cudi-ink-secondary) !important;
+}
+
+body:not(.app-demo-body) header.container > .apple-glass-card .cudi-badge-glass {
+    background: var(--cudi-accent-soft) !important;
+    color: var(--cudi-accent) !important;
+    border: 1px solid var(--cudi-hairline) !important;
+    font-family: var(--cudi-font-mono) !important;
+    font-size: 11px !important;
+}
+
+body:not(.app-demo-body) aside.apple-glass-card {
+    background: var(--cudi-glass-bg-strong) !important;
+    color: var(--cudi-ink-primary) !important;
+}
+
+body:not(.app-demo-body) aside.apple-glass-card h3,
+body:not(.app-demo-body) aside.apple-glass-card h4 {
+    color: var(--cudi-ink-primary) !important;
+    font-family: var(--cudi-font-sans) !important;
+}
+
+body:not(.app-demo-body) aside.apple-glass-card label {
+    color: var(--cudi-ink-secondary) !important;
+}
+
+/* B. 105 Fichas de Producto (.apple-product-stage-container) */
+.apple-breadcrumbs-bar {
+    font-family: var(--cudi-font-mono) !important;
+    font-size: 11.5px !important;
+    color: var(--cudi-ink-muted) !important;
+}
+
+.apple-breadcrumbs-bar a {
+    color: var(--cudi-ink-muted) !important;
+}
+
+.apple-breadcrumbs-bar .current {
+    color: var(--cudi-accent) !important;
+}
+
+.apple-product-kicker {
+    font-family: var(--cudi-font-mono) !important;
+    color: var(--cudi-accent) !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    font-size: 11.5px !important;
+}
+
+.apple-product-title {
+    font-family: var(--cudi-font-sans) !important;
+    color: var(--cudi-ink-primary) !important;
+    letter-spacing: -0.035em !important;
+}
+
+.apple-price-main {
+    font-family: var(--cudi-font-serif) !important;
+    font-style: italic !important;
+    color: var(--cudi-ink-primary) !important;
+}
+
+.apple-product-desc,
+.apple-price-subtext,
+.apple-rating-stars span {
+    color: var(--cudi-ink-secondary) !important;
+}
+
+.apple-main-image-viewport,
+.apple-variant-selector-box,
+.apple-partner-badge {
+    background: var(--cudi-glass-bg-strong) !important;
+    border: 1px solid var(--cudi-hairline) !important;
+    color: var(--cudi-ink-primary) !important;
+}
+
+/* C. 90 Estudios Clínicos (.study-hero-banner, .study-headline, .study-paper-body) */
+.study-hero-banner {
+    background: linear-gradient(160deg, #080d18 0%, #0e192d 60%, #10253f 100%) !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.14) !important;
+}
+
+.study-headline {
+    font-family: var(--cudi-font-sans) !important;
+    letter-spacing: -0.035em !important;
+    color: #f4f7fb !important;
+}
+
+.study-tag {
+    background: rgba(92, 184, 255, 0.14) !important;
+    color: #8fd0ff !important;
+    border-color: rgba(92, 184, 255, 0.30) !important;
+    font-family: var(--cudi-font-mono) !important;
+}
+
+.study-doi-pill {
+    font-family: var(--cudi-font-mono) !important;
+}
+
+.study-stat-card {
+    background: rgba(17, 26, 46, 0.62) !important;
+    border: 1px solid rgba(226, 232, 240, 0.14) !important;
+}
+
+.study-stat-num {
+    font-family: var(--cudi-font-serif) !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    color: #34d399 !important;
+}
+
+[data-theme="dark"] .study-paper-body,
+[data-theme="dark"] .study-paper-body p,
+[data-theme="dark"] .study-paper-body li {
+    color: var(--cudi-ink-secondary) !important;
+}
+
+[data-theme="dark"] .study-paper-body h2,
+[data-theme="dark"] .study-paper-body h3 {
+    color: var(--cudi-ink-primary) !important;
 }

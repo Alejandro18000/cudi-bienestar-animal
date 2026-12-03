@@ -15,7 +15,7 @@ const http = require('http');
 const { spawn, spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const VERSION_TAG = 'v=13.0';
+const VERSION_TAG = 'v=14.0';
 const EDGE = fs.existsSync('C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe')
   ? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
   : 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe';
