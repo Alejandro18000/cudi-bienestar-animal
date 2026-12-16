@@ -326,17 +326,54 @@
     function trackCudiEvent(eventName, params) {
         try {
             window.dataLayer = window.dataLayer || [];
-            const urlParams = new URLSearchParams(window.location.search || '');
             const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-            window.dataLayer.push(Object.assign({
-                event: eventName,
-                page_type: getPageType(),
-                theme: theme,
-                utm_source: urlParams.get('utm_source') || 'direct',
-                utm_medium: urlParams.get('utm_medium') || 'none',
-                utm_campaign: urlParams.get('utm_campaign') || 'cudi_v11'
-            }, params || {}));
+            const payload = Object.assign({
+                cudi_module: getPageType(),
+                theme_mode: theme
+            }, params || {});
+            window.dataLayer.push(Object.assign({ event: eventName }, payload));
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, payload);
+            }
+            if (typeof window.clarity === 'function') {
+                window.clarity('event', eventName);
+            }
         } catch (_) {}
+    }
+
+    function initCudiEnterpriseTracking() {
+        if (window.__cudiTrackingInit) return;
+        window.__cudiTrackingInit = true;
+        trackCudiEvent('cudi_module_view');
+
+        document.addEventListener('click', (e) => {
+            const target = e.target && e.target.closest ? e.target.closest('a, button, [data-add-to-cart], [data-checkout], [data-ai-trigger], [data-quote]') : null;
+            if (!target) return;
+            if (target.matches('.add-to-cart, [data-add-to-cart], .btn-add-cart')) {
+                trackCudiEvent('add_to_cart');
+            } else if (target.matches('.cart-trigger-island, .checkout-btn, [data-checkout]')) {
+                trackCudiEvent('begin_checkout');
+            } else if (target.matches('#cudi-ai-trigger, .cudi-ai-fab, [data-ai-trigger]')) {
+                trackCudiEvent('ai_companion_open');
+            } else if (target.matches('[data-quote], .quote-btn, #calcular-seguro, .cotizador-btn')) {
+                trackCudiEvent('cudi_quote_interact');
+            } else if (target.matches('a[href*="alejandroospina.vercel.app"]')) {
+                trackCudiEvent('cudi_outbound_portfolio');
+            }
+        }, { passive: true });
+
+        const firedDepths = new Set();
+        window.addEventListener('scroll', () => {
+            const doc = document.documentElement;
+            const maxScroll = (doc.scrollHeight - window.innerHeight) || 1;
+            const pct = Math.round((window.scrollY / maxScroll) * 100);
+            [50, 90].forEach(m => {
+                if (pct >= m && !firedDepths.has(m)) {
+                    firedDepths.add(m);
+                    trackCudiEvent('scroll_milestone', { scroll_depth: m });
+                }
+            });
+        }, { passive: true });
     }
 
     window.cudiTrackEvent = trackCudiEvent;
@@ -558,6 +595,7 @@
         initBentoSpotlight();
         initScrollReveal();
         trackCudiEvent('cudi_page_view');
+        initCudiEnterpriseTracking();
     }
 
     if (document.readyState === 'loading') {
