@@ -2193,8 +2193,8 @@
 
             setInterval(() => {
                 // Fluctuaciones aleatorias realistas
-                lat = (lat + (Math.random() * 0.0002 - 0.0001)).toFixed(4);
-                lon = (lon + (Math.random() * 0.0002 - 0.0001)).toFixed(4);
+                lat = Number((Number(lat) + (Math.random() * 0.0002 - 0.0001)).toFixed(4));
+                lon = Number((Number(lon) + (Math.random() * 0.0002 - 0.0001)).toFixed(4));
                 
                 let curBpm = baseBpm + Math.floor(Math.random() * 9 - 4);
                 let curSpeed = (baseSpeed + (Math.random() * 1.5 - 0.75)).toFixed(1);
@@ -2204,7 +2204,7 @@
                 
                 if(Math.random() > 0.7) { alt += Math.floor(Math.random() * 3 - 1); }
 
-                document.getElementById('sim-coords').innerHTML = `LAT: ${lat} °N <br> LON: ${lon} °E`;
+                document.getElementById('sim-coords').innerHTML = `LAT: ${lat.toFixed(4)} °N <br> LON: ${lon.toFixed(4)} °E`;
                 document.getElementById('sim-bpm').innerText = curBpm;
                 document.getElementById('sim-speed').innerHTML = `${curSpeed} <span style="font-size:0.9rem; color:#cbd5e1;">km/h</span>`;
                 document.getElementById('sim-dist').innerHTML = `${dist.toFixed(2)} <span style="font-size:0.9rem; color:#cbd5e1;">km</span>`;

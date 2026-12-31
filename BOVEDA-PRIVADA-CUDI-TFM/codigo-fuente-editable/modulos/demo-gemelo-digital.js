@@ -1171,6 +1171,86 @@ function initTriageECGCanvas(scenarioKey) {
     draw();
 }
 
+const IA_SCENARIOS = window.IA_SCENARIOS || {
+    calor: {
+        severityLabel: 'ALERTA ALTA · GOLPE DE CALOR',
+        severityColor: '#dc2626',
+        severityScore: 86,
+        biomarkers: [
+            { name: 'Temperatura Basal', val: '40.3 °C', dev: '+1.6 °C vs basal', color: '#dc2626' },
+            { name: 'Frecuencia Cardíaca', val: '158 BPM', dev: '+42 % reposo', color: '#ea580c' },
+            { name: 'Ritmo Respiratorio', val: '64 RPM', dev: 'Jadeo intenso', color: '#dc2626' }
+        ],
+        diagTitle: 'Estrés Térmico Agudo Detectado',
+        diagDesc: 'Trasladar a zona con sombra y ventilación, hidratar progresivamente con agua fresca (no helada) y activar teleconsulta veterinaria inmediata.',
+        options: [
+            { name: 'VetHome Urgencias 24/7', partner: 'Red Clínica CUDI Barcelona', desc: 'Atención veterinaria prioritaria a domicilio (<35 min).', price: 55.00, img: 'recursos/imagenes/productos-y-servicios/vethome.webp' },
+            { name: 'Telemedicina Veterinaria 24/7', partner: 'Triaje Clínico CUDI', desc: 'Videoconsulta inmediata con veterinario colegiado.', price: 19.90, img: 'recursos/imagenes/productos-y-servicios/telemedicina.webp' }
+        ]
+    },
+    estres: {
+        severityLabel: 'ALERTA MODERADA · ESTRÉS / CORTISOL',
+        severityColor: '#d97706',
+        severityScore: 62,
+        biomarkers: [
+            { name: 'Variabilidad HRV', val: '28 ms', dev: '-38 % vs basal', color: '#d97706' },
+            { name: 'Frecuencia Cardíaca', val: '132 BPM', dev: '+24 % en reposo', color: '#d97706' },
+            { name: 'Actividad Motora', val: 'Agitada', dev: 'Pacing continuo', color: '#ea580c' }
+        ],
+        diagTitle: 'Pico de Ansiedad por Separación',
+        diagDesc: 'Patrón compatible con estrés ambiental. Se recomienda refuerzo olfativo, protocolo de calma y seguimiento con etólogo.',
+        options: [
+            { name: 'Calming Chews Valeriana + L-Teanina', partner: 'CUDI Nutrición Funcional', desc: 'Soporte natural calmante de absorción rápida.', price: 24.99, img: 'recursos/imagenes/productos-y-servicios/vitality.webp' },
+            { name: 'Consulta Etología Canina', partner: 'Especialistas CUDI', desc: 'Plan conductual personalizado en casa.', price: 45.00, img: 'recursos/imagenes/productos-y-servicios/etologia.webp' }
+        ]
+    },
+    letargo: {
+        severityLabel: 'ALERTA MODERADA · LETARGO INUSUAL',
+        severityColor: '#d97706',
+        severityScore: 58,
+        biomarkers: [
+            { name: 'Pasos (24h)', val: '1.120', dev: '-64 % vs media 14d', color: '#d97706' },
+            { name: 'Temperatura Basal', val: '39.4 °C', dev: '+0.7 °C febrícula', color: '#ea580c' },
+            { name: 'Ingesta Estimada', val: 'Baja', dev: 'Alerta preventiva', color: '#d97706' }
+        ],
+        diagTitle: 'Descenso Sostenido de Actividad',
+        diagDesc: 'Caída anómala de movilidad durante 18 horas consecutivas. Conviene descartar infección leve o molestia articular.',
+        options: [
+            { name: 'Chequeo Bioquímico Preventivo', partner: 'MediPet Express 24h', desc: 'Analítica completa con resultados en 24h.', price: 45.00, img: 'recursos/imagenes/productos-y-servicios/medipet.webp' }
+        ]
+    },
+    sueno: {
+        severityLabel: 'SEGUIMIENTO · SUEÑO FRAGMENTADO',
+        severityColor: '#0284c7',
+        severityScore: 42,
+        biomarkers: [
+            { name: 'Sueño Profundo', val: '3h 40m', dev: '-28 % vs óptimo', color: '#0284c7' },
+            { name: 'Microdespertares', val: '14 / noche', dev: '+9 vs basal', color: '#d97706' },
+            { name: 'Respiración Nocturna', val: '22 RPM', dev: 'Rango normal', color: '#059669' }
+        ],
+        diagTitle: 'Alteración del Descanso Nocturno',
+        diagDesc: 'Incremento de despertares nocturnos. Revisar confort térmico, ergonomía de la cama y rutina de ejercicio vespertino.',
+        options: [
+            { name: 'Cama Ortopédica Biométrica CUDI', partner: 'CUDI Bienestar', desc: 'Espuma viscoelástica termorreguladora.', price: 69.00, img: 'recursos/imagenes/productos-y-servicios/cama.webp' }
+        ]
+    },
+    metab: {
+        severityLabel: 'SEGUIMIENTO · DESVÍO METABÓLICO',
+        severityColor: '#059669',
+        severityScore: 38,
+        biomarkers: [
+            { name: 'Gasto Calórico', val: '410 kcal', dev: '-22 % vs ingesta', color: '#d97706' },
+            { name: 'Índice Actividad', val: '68 / 100', dev: 'Tendencia descendente', color: '#0284c7' },
+            { name: 'Ritmo Basal', val: '82 BPM', dev: 'Estable', color: '#059669' }
+        ],
+        diagTitle: 'Ajuste Nutricional Recomendado',
+        diagDesc: 'Balance calórico positivo sostenido durante 2 semanas. Ajustar ración diaria en -10 % y aumentar 15 min de paseo activo.',
+        options: [
+            { name: 'EcoPet Organic BARF Personalizada', partner: 'CUDI Nutrición', desc: 'Ración equilibrada calculada por biometría.', price: 42.00, img: 'recursos/imagenes/productos-y-servicios/ecopet.webp' }
+        ]
+    }
+};
+
 function selectTriageScenario(scenarioKey) {
     currentTriageScenarioKey = scenarioKey;
     const data = IA_SCENARIOS[scenarioKey];

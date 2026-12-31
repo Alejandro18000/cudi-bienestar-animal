@@ -20,10 +20,10 @@
     };
 
     const DEFAULT_CONFIG = {
-        ga4Id: 'G-CUDI2026TFM',
+        ga4Id: 'G-ZWK5NC6Z51',
         gtmId: 'GTM-CUDI2026',
         gscToken: 'CUDI-GSC-VERIFIED-2026',
-        debugMode: true,
+        debugMode: false,
         enhancedMeasurement: true
     };
 
@@ -182,14 +182,14 @@
 
         const enrichedParams = Object.assign({
             page_location: window.location.href,
-            page_path: fileName,
+            page_path: (window.location && window.location.pathname) || ('/' + fileName),
             page_title: document.title || fileName,
             content_group: contentGroup,
-            session_id: getSessionId(),
+            cudi_session_id: getSessionId(),
             pet_name: petCtx.pet_name,
             pet_species: petCtx.pet_species,
             pet_breed: petCtx.pet_breed,
-            measurement_id: config.ga4Id
+            cudi_measurement_id: config.ga4Id
         }, params);
 
         // Enviar a Google Analytics 4 (gtag)
@@ -300,7 +300,7 @@
         wrapGlobalFunction('toggleCart', function () {
             const cart = document.getElementById('side-cart');
             if (cart && cart.classList.contains('active')) {
-                track('view_cart', { source: getFileName() });
+                track('view_cart', { cudi_source: getFileName() });
             }
         });
 
@@ -351,14 +351,14 @@
         wrapGlobalFunction('triggerIASimulation', function (scenarioKey) {
             track('demo_ai_triage_scan', {
                 scenario_key: scenarioKey || 'general',
-                source: 'demo_bio_dashboard'
+                cudi_source: 'demo_bio_dashboard'
             });
         });
 
         wrapGlobalFunction('selectTriageScenario', function (scenarioKey) {
             track('demo_ai_triage_scan', {
                 scenario_key: scenarioKey || 'custom',
-                source: 'triage_modal_selector'
+                cudi_source: 'triage_modal_selector'
             });
         });
 
@@ -391,7 +391,7 @@
             track('add_to_cart', {
                 currency: 'EUR',
                 value: numericPrice,
-                source: 'demo_in_app_store',
+                cudi_source: 'demo_in_app_store',
                 items: [{
                     item_name: name || 'Servicio Demo CUDI',
                     price: numericPrice,
@@ -403,7 +403,7 @@
         wrapGlobalFunction('openFullCheckout', function () {
             track('begin_checkout', {
                 currency: 'EUR',
-                source: 'demo_in_app_checkout'
+                cudi_source: 'demo_in_app_checkout'
             });
         });
 
@@ -411,7 +411,7 @@
             track('purchase', {
                 transaction_id: 'TX_DEMO_' + Date.now(),
                 currency: 'EUR',
-                source: 'demo_in_app_checkout'
+                cudi_source: 'demo_in_app_checkout'
             });
         });
 
@@ -693,7 +693,7 @@
         const testBtn = document.getElementById('gmp-btn-test-demo');
         if (testBtn) {
             testBtn.onclick = function () {
-                track('demo_ai_triage_scan', { scenario_key: 'calor', severity_score: 88, source: 'gmp_live_test' });
+                track('demo_ai_triage_scan', { scenario_key: 'calor', severity_score: 88, cudi_source: 'gmp_live_test' });
                 track('add_to_cart', {
                     currency: 'EUR',
                     value: 149.00,
